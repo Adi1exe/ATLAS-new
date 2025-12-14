@@ -1,0 +1,14 @@
+# Backend (Python)
+backend/venv/
+backend/__pycache__/
+backend/*.pyc
+backend/.env
+
+# Frontend (Node)
+frontend/atlas/node_modules/
+frontend/atlas/dist/
+frontend/atlas/.env
+
+# General
+.env
+.DS_Store

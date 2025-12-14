@@ -1,0 +1,313 @@
+/* --- DASHBOARD VARIABLES --- */
+:root {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --border: #334155;
+    --accent: #38bdf8; /* Sky Blue */
+    --accent-glow: rgba(56, 189, 248, 0.4);
+}
+
+[data-theme="light"] {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f3f4f6;
+    --text-primary: #111827;
+    --text-secondary: #6b7280;
+    --border: #e5e7eb;
+    --accent: #2563eb; /* Blue */
+    --accent-glow: rgba(37, 99, 235, 0.5);
+}
+
+/* --- DASHBOARD LAYOUT --- */
+.dashboard-page {
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* --- NAVIGATION --- */
+.dashboard-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--text-primary);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    background: var(--bg-primary);
+    padding: 8px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-btn:hover {
+    background: var(--bg-primary);
+    color: var(--accent);
+}
+
+.logout-btn:hover {
+    color: #ef4444;
+}
+
+/* --- MAIN CONTENT --- */
+.dashboard-content {
+    flex: 1;
+    padding: 60px 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.welcome-header {
+    margin-bottom: 50px;
+}
+
+.welcome-header h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+}
+
+.welcome-header p {
+    font-size: 1.2rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+/* --- GRID LAYOUT --- */
+.action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr; /* Left card smaller, Right card wider */
+    gap: 30px;
+}
+
+/* Common Card Style */
+.action-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 30px;
+    transition: transform 0.2s, border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.action-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-5px);
+}
+
+/* --- NEW PROJECT CARD --- */
+.new-project {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    background: linear-gradient(145deg, var(--bg-secondary), var(--bg-primary));
+    cursor: pointer;
+}
+
+.card-icon-bg {
+    width: 70px;
+    height: 70px;
+    background: var(--accent);
+    color: white;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 25px;
+    box-shadow: 0 10px 20px var(--accent-glow);
+}
+
+.new-project h2 {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.new-project p {
+    color: var(--text-secondary);
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.card-btn {
+    background: transparent;
+    border: 1px solid var(--text-primary);
+    color: var(--text-primary);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+}
+
+.new-project:hover .card-btn {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+/* --- HISTORY CARD --- */
+.history-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-primary);
+}
+
+.card-title h2 {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.view-all-btn {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+/* Project List Items */
+.project-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.project-item {
+    display: flex;
+    align-items: center;
+    background: var(--bg-primary);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    transition: background 0.2s;
+}
+
+.project-item:hover {
+    background: var(--bg-secondary);
+}
+
+.project-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--bg-secondary);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    margin-right: 15px;
+}
+
+.project-icon.dashed {
+    border: 1px dashed var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+}
+
+.project-info {
+    flex: 1;
+}
+
+.project-info h4 {
+    margin: 0 0 5px 0;
+    font-size: 1rem;
+}
+
+.project-info span {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.open-project-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.open-project-btn:hover {
+    color: var(--accent);
+}
+
+.loading-screen {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.2rem;
+}
+
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 900px) {
+    .action-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .dashboard-content {
+        padding: 40px 20px;
+    }
+    
+    .welcome-header h1 {
+        font-size: 2.2rem;
+    }
+}

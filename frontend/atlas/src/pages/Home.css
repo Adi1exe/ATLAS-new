@@ -1,0 +1,336 @@
+/* =========================================
+   1. HERO SECTION (Split Layout)
+   ========================================= */
+.hero {
+    min-height: 100vh; /* Full screen height */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding-top: 80px; /* Space for navbar */
+}
+
+/* Container to hold Text + Graph side by side */
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1300px; /* Wide layout */
+    padding: 0 40px;
+    gap: 60px;
+    z-index: 1;
+}
+
+/* Left Side (Text) */
+.hero-text-side {
+    flex: 1;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start; /* Aligns button to left */
+}
+
+/* Right Side (The Graph Visual) */
+.hero-visual-side {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* The Animated Graph Container */
+.graph-container {
+    width: 100%;
+    max-width: 650px;
+    /* Soft glow behind the graph */
+    filter: drop-shadow(0 0 30px var(--accent-glow));
+}
+
+/* Typography */
+.hero-title {
+    font-size: 6.5rem; /* Massive, readable */
+    line-height: 0.9;
+    font-weight: 700;
+    letter-spacing: -3px;
+    margin: 0 0 25px 0;
+    background: linear-gradient(to bottom right, var(--text-primary), var(--text-secondary));
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-desc {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    max-width: 500px;
+    margin: 0 0 40px 0;
+    font-weight: 300;
+    line-height: 1.6;
+}
+
+/* Abstract Background Glow */
+.hero-glow {
+    position: absolute;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, var(--accent-glow) 0%, transparent 60%);
+    filter: blur(120px);
+    z-index: -1;
+    animation: pulse 8s infinite alternate;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.4; transform: scale(0.8); }
+    100% { opacity: 0.8; transform: scale(1.1); }
+}
+
+/* =========================================
+   2. NAVBAR (Glassmorphism)
+   ========================================= */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: transparent;
+    backdrop-filter: blur(12px); /* High-end frosted glass */
+    z-index: 100;
+    box-sizing: border-box;
+}
+
+.logo {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 1.8rem;
+    letter-spacing: -1px;
+    color: var(--text-primary);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+/* Theme Toggle Button */
+.icon-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    padding: 10px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.icon-btn:hover {
+    background: var(--bg-secondary);
+    transform: rotate(15deg);
+}
+
+/* =========================================
+   3. STORY SECTION (Typography Driven)
+   ========================================= */
+.story-section {
+    padding: 150px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.story-block {
+    margin-bottom: 150px;
+    padding: 0 20px;
+}
+
+.align-right {
+    text-align: right;
+}
+
+.story-heading {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 3.5rem;
+    color: var(--accent);
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+}
+
+.story-text {
+    font-size: 1.5rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    max-width: 850px;
+    display: inline-block;
+}
+
+/* =========================================
+   4. TEAM SECTION (Cards & Bubbles)
+   ========================================= */
+.team-section {
+    padding: 120px 20px;
+    background: var(--bg-secondary);
+    text-align: center;
+}
+
+.section-title {
+    font-size: 3rem;
+    margin-bottom: 80px;
+    font-family: 'Space Grotesk', sans-serif;
+    letter-spacing: -1px;
+}
+
+.team-grid {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+.team-card {
+    background: var(--bg-primary);
+    width: 300px;
+    padding: 50px 30px;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    position: relative;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    overflow: hidden;
+}
+
+.team-card:hover {
+    transform: translateY(-15px);
+    border-color: var(--accent);
+    box-shadow: 0 20px 40px -10px var(--accent-glow);
+}
+
+.avatar-circle {
+    width: 90px;
+    height: 90px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    font-size: 2.5rem;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 25px;
+    border: 2px solid var(--border);
+}
+
+.role {
+    display: block;
+    color: var(--accent);
+    margin-top: 10px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+/* Social Bubbles Animation */
+.social-bubbles {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 25px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.team-card:hover .social-bubbles {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.bubble {
+    width: 45px;
+    height: 45px;
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    border: 1px solid var(--border);
+}
+
+.bubble:hover {
+    background: var(--accent);
+    color: white;
+    transform: scale(1.15);
+    border-color: var(--accent);
+}
+
+/* =========================================
+   5. FOOTER
+   ========================================= */
+.footer {
+    padding: 50px;
+    text-align: center;
+    font-size: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-secondary);
+    background: var(--bg-primary);
+}
+
+.hindi-brand {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* =========================================
+   6. RESPONSIVE DESIGN (Mobile)
+   ========================================= */
+@media (max-width: 1024px) {
+    .hero {
+        padding-top: 100px;
+        height: auto;
+        min-height: auto;
+        padding-bottom: 60px;
+    }
+
+    .hero-container {
+        flex-direction: column-reverse; /* Put visual on top of text for mobile? Or column for Text top */
+        flex-direction: column; 
+        text-align: center;
+        gap: 40px;
+    }
+
+    .hero-text-side {
+        align-items: center; /* Center button on mobile */
+        text-align: center;
+    }
+
+    .hero-title {
+        font-size: 4rem;
+    }
+    
+    .hero-desc {
+        margin: 0 auto 30px auto;
+    }
+
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .story-heading {
+        font-size: 2.2rem;
+    }
+    
+    .story-text {
+        font-size: 1.1rem;
+    }
+}
