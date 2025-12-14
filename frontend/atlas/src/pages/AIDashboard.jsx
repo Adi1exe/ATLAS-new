@@ -163,4 +163,4 @@ const AiDashboard = () => {
   );
 };
 
-export default AIDashboard;
+export default AiDashboard;
