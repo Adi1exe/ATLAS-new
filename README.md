@@ -22,3 +22,12 @@ python models.py
 ```
 python app.py
 ```
+5. open new terminal and navigate to frontend\atlas
+6. install npm dependencies using 
+```
+npm install
+```
+7. run the frontend
+```
+npm run dev
+```
